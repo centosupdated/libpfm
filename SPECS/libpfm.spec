@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.4.0
-Release:	2%{?dist}
+Release:	6%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -19,6 +19,8 @@ License:	MIT
 URL:		http://perfmon2.sourceforge.net/
 Source0:	http://sourceforge.net/projects/perfmon2/files/libpfm4/%{name}-%{version}.tar.gz
 Patch1: libpfm-power8.patch
+Patch10: libpfm-haswell.patch
+Patch11: libpfm-events.patch
 
 %if %{with python}
 BuildRequires:	python-devel
@@ -64,6 +66,8 @@ Python bindings for libpfm4 and perf_event_open system call.
 %setup -q
 
 %patch1 -p1
+%patch10 -p1
+%patch11 -p1
 
 %build
 %if %{with python}
@@ -111,6 +115,18 @@ make \
 %endif
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.4.0-6
+- Mass rebuild 2014-01-24
+
+* Tue Jan 14 2014 William Cohen <wcohen@redhat.com> - 4.4.0-5
+- Update event descriptions.
+
+* Mon Jan 13 2014 William Cohen <wcohen@redhat.com> - 4.4.0-4
+- Add Haswell model numbers.
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 4.4.0-3
+- Mass rebuild 2013-12-27
+
 * Fri Jul 19 2013 William Cohen <wcohen@redhat.com> 4.4.0-2
 - Add IBM power 8 support.
 
