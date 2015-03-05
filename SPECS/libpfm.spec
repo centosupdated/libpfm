@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.4.0
-Release:	6%{?dist}
+Release:	9%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -19,8 +19,8 @@ License:	MIT
 URL:		http://perfmon2.sourceforge.net/
 Source0:	http://sourceforge.net/projects/perfmon2/files/libpfm4/%{name}-%{version}.tar.gz
 Patch1: libpfm-power8.patch
-Patch10: libpfm-haswell.patch
 Patch11: libpfm-events.patch
+Patch200: libpfm-aarch64.patch
 
 %if %{with python}
 BuildRequires:	python-devel
@@ -66,8 +66,8 @@ Python bindings for libpfm4 and perf_event_open system call.
 %setup -q
 
 %patch1 -p1
-%patch10 -p1
 %patch11 -p1
+%patch200 -p1
 
 %build
 %if %{with python}
@@ -115,6 +115,15 @@ make \
 %endif
 
 %changelog
+* Thu Oct 16 2014 William Cohen <wcohen@redhat.com> - 4.4.0-9
+- Bump and rebuid for chained build. rhbz1126091
+
+* Fri Sep 26 2014 William Cohen <wcohen@redhat.com> - 4.4.0-8
+- Update Intel processor support. rhbz1126091
+
+* Wed Sep 3 2014 William Cohen <wcohen@redhat.com> - 4.4.0-7
+- Add aarch64 and power8 support for rhbz963457 and rhbz1088557
+
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 4.4.0-6
 - Mass rebuild 2014-01-24
 
