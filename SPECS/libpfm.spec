@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.4.0
-Release:	9%{?dist}
+Release:	11%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -21,6 +21,7 @@ Source0:	http://sourceforge.net/projects/perfmon2/files/libpfm4/%{name}-%{versio
 Patch1: libpfm-power8.patch
 Patch11: libpfm-events.patch
 Patch200: libpfm-aarch64.patch
+Patch201: libpfm-s390.patch
 
 %if %{with python}
 BuildRequires:	python-devel
@@ -37,7 +38,7 @@ for the perf_events interface available in upstream Linux kernels since v2.6.31.
 %package devel
 Summary:	Development library to encode performance events for perf_events based tools
 Group:		Development/Libraries
-Requires:	%{name}%{?_isa} = %{version}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 Development library and header files to create performance monitoring
@@ -46,7 +47,7 @@ applications for the perf_events interface.
 %package static
 Summary:	Static library to encode performance events for perf_events based tools
 Group:		Development/Libraries
-Requires:	%{name}%{?_isa} = %{version}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description static
 Static version of the libpfm library for performance monitoring
@@ -56,7 +57,7 @@ applications for the perf_events interface.
 %package python
 Summary:	Python bindings for libpfm and perf_event_open system call
 Group:		Development/Languages
-Requires:	%{name}%{?_isa} = %{version}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description python
 Python bindings for libpfm4 and perf_event_open system call.
@@ -68,6 +69,7 @@ Python bindings for libpfm4 and perf_event_open system call.
 %patch1 -p1
 %patch11 -p1
 %patch200 -p1
+%patch201 -p1
 
 %build
 %if %{with python}
@@ -115,6 +117,12 @@ make \
 %endif
 
 %changelog
+* Thu Jun 4 2015 William Cohen <wcohen@redhat.com> - 4.4.0-11
+- Add additional s390 support. rhbz1182187
+
+* Fri May 15 2015 William Cohen <wcohen@redhat.com> - 4.4.0-10
+- Add additional s390 support. rhbz1182187
+
 * Thu Oct 16 2014 William Cohen <wcohen@redhat.com> - 4.4.0-9
 - Bump and rebuid for chained build. rhbz1126091
 
