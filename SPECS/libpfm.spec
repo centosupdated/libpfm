@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.7.0
-Release:	1%{?dist}
+Release:	4%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -18,6 +18,8 @@ Group:		System Environment/Libraries
 License:	MIT
 URL:		http://perfmon2.sourceforge.net/
 Source0:	http://sourceforge.net/projects/perfmon2/files/libpfm4/%{name}-%{version}.tar.gz
+Patch1: libpfm-updates.patch
+Patch2: libpfm-rhbz1440249.patch
 
 %if %{with python}
 BuildRequires:	python-devel
@@ -61,6 +63,8 @@ Python bindings for libpfm4 and perf_event_open system call.
 
 %prep
 %setup -q
+%patch1 -p1
+%patch2 -p1
 
 %build
 %if %{with python}
@@ -108,6 +112,15 @@ make \
 %endif
 
 %changelog
+* Wed Apr 12 2017 William Cohen <wcohen@redhat.com> - 4.7.0-4
+- Correct handling of raw offcore umask handling. rhbz1440249
+
+* Thu Mar 23 2017 William Cohen <wcohen@redhat.com> - 4.7.0-3
+- Avoid ABI breakage caused by some Intel KNL related patches. rhbz1412950
+
+* Tue Mar 21 2017 William Cohen <wcohen@redhat.com> - 4.7.0-2
+- Updates for IBM Power and Intel KNL. rhbz1385009, rhbz1412950
+
 * Thu May 12 2016 William Cohen <wcohen@redhat.com> - 4.7.0-1
 - Rebase to libpfm-4.7.0.
 
