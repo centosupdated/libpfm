@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.10.1
-Release:	1%{?dist}
+Release:	2%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -19,6 +19,7 @@ License:	MIT
 URL:		http://perfmon2.sourceforge.net/
 Source0:	http://sourceforge.net/projects/perfmon2/files/libpfm4/%{name}-%{version}.tar.gz
 Patch2:		libpfm-python3-setup.patch
+Patch3:		libpfm-zseries.patch
 
 %if %{with python}
 BuildRequires:	python3
@@ -69,6 +70,7 @@ Python bindings for libpfm4 and perf_event_open system call.
 %prep
 %setup -q
 %patch2 -p1 -b .python3
+%patch3 -p1 -b .zseries
 
 %build
 %if %{with python}
@@ -117,6 +119,9 @@ make \
 %endif
 
 %changelog
+* Tue Oct 15 2019 William Cohen <wcohen@redhat.com> - 4.10.1-2
+- Add IBM zseries support. (RHBZ #1731019)
+
 * Fri Jun 15 2018 William Cohen <wcohen@redhat.com> - 4.10.1-1
 - Rebase on libpfm-4.10.1.
 
