@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.10.1
-Release:	2%{?dist}
+Release:	2%{?dist}.1
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -119,6 +119,9 @@ make \
 %endif
 
 %changelog
+* Mon Jun 29 2020 William Cohen <wcohen@redhat.com> - 4.10.1-2.1
+- Rebuild. (RHBZ #1848096)
+
 * Tue Oct 15 2019 William Cohen <wcohen@redhat.com> - 4.10.1-2
 - Add IBM zseries support. (RHBZ #1731019)
 
