@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.10.1
-Release:	4%{?dist}
+Release:	5%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -22,6 +22,9 @@ Patch2:		libpfm-python3-setup.patch
 Patch3:		libpfm-zseries.patch
 Patch4:		libpfm-tx2.patch
 Patch5:		libpfm-a64fx.patch
+Patch6:		libpfm-flags.patch
+Patch7:		libpfm-amd_merge.patch
+Patch8:		libpfm-zen23.patch
 
 %if %{with python}
 BuildRequires:	python3
@@ -75,6 +78,9 @@ Python bindings for libpfm4 and perf_event_open system call.
 %patch3 -p1 -b .zseries
 %patch4 -p1 -b .tx2
 %patch5 -p1 -b .a64fx
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
 
 %build
 %if %{with python}
@@ -123,6 +129,9 @@ make \
 %endif
 
 %changelog
+* Sun May 8 2022 William Cohen <wcohen@redhat.com> - 4.10.1-5
+- Add AMD Zen 2/3 support (RHBZ #2067218)
+
 * Thu May 20 2021 William Cohen <wcohen@redhat.com> - 4.10.1-4
 - Add Fujitsu A64FX support (RHBZ #1908126)
 			     
