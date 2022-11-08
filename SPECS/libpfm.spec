@@ -10,7 +10,7 @@
 
 Name:		libpfm
 Version:	4.10.1
-Release:	4%{?dist}.1
+Release:	5%{?dist}
 
 Summary:	Library to encode performance events for use by perf tool
 
@@ -129,8 +129,8 @@ make \
 %endif
 
 %changelog
-* Thu May 19 2022 William Cohen <wcohen@redhat.com> - 4.10.1-4.1
-- Add AMD Zen 2/3 support (RHBZ #2088283)
+* Sun May 8 2022 William Cohen <wcohen@redhat.com> - 4.10.1-5
+- Add AMD Zen 2/3 support (RHBZ #2067218)
 
 * Thu May 20 2021 William Cohen <wcohen@redhat.com> - 4.10.1-4
 - Add Fujitsu A64FX support (RHBZ #1908126)
